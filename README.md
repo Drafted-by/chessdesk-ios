@@ -23,8 +23,8 @@ with Stockfish 19 running on the device.
   <img src="docs/screenshots/trainer.png" width="24%" alt="The opening trainer, move by move">
 </p>
 
-> ChessDesk for iOS is in development and not on the App Store yet. Everything below runs
-> today in the simulator, on sample data, without an account.
+> ChessDesk is on the [App Store](https://apps.apple.com/app/id6840222524). A build from this
+> repository also runs in the simulator, on sample data, without an account.
 
 ## What it does
 
