@@ -21,7 +21,7 @@ nonisolated protocol HomeAPI {
     func dismissFirstReport(token: String) async throws
 }
 
-extension LiveAPI: HomeAPI {
+nonisolated extension LiveAPI: HomeAPI {
     func home(token: String) async throws -> PlayerHome {
         try await send("GET", "home", token: token)
     }
@@ -68,7 +68,7 @@ extension LiveAPI: HomeAPI {
     }
 }
 
-extension FixtureAPI: HomeAPI {
+nonisolated extension FixtureAPI: HomeAPI {
     func home(token: String) async throws -> PlayerHome {
         try await Task.sleep(for: delay)
         return try signedInPlayer().home(due: try await due(token: token))

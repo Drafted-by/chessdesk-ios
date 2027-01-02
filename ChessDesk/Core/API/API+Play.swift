@@ -19,7 +19,7 @@ nonisolated enum PlayEndpoints {
     static let games = "play/games"
 }
 
-extension LiveAPI: PlayAPI {
+nonisolated extension LiveAPI: PlayAPI {
     var savesBotGames: Bool { true }
 
     func playBots(token: String?) async throws -> PlayCatalogue {
@@ -31,7 +31,7 @@ extension LiveAPI: PlayAPI {
     }
 }
 
-extension FixtureAPI: PlayAPI {
+nonisolated extension FixtureAPI: PlayAPI {
     /// Sample data has no accounts, so nothing can be saved.
     var savesBotGames: Bool { false }
 

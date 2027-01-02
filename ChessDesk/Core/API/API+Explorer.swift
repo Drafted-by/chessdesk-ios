@@ -12,7 +12,7 @@ nonisolated protocol ExplorerAPI {
     ) async throws -> ExplorerPosition
 }
 
-extension LiveAPI: ExplorerAPI {
+nonisolated extension LiveAPI: ExplorerAPI {
     func explorerSummary(token: String) async throws -> ExplorerSummary {
         try await send("GET", "explorer", token: token)
     }
@@ -46,7 +46,7 @@ extension LiveAPI: ExplorerAPI {
 
 /// On sample data the explorer walks the sample player's games (synthetic);
 /// a guest is answered `unauthorized`, as by the server.
-extension FixtureAPI: ExplorerAPI {
+nonisolated extension FixtureAPI: ExplorerAPI {
     func explorerSummary(token: String) async throws -> ExplorerSummary {
         try await Task.sleep(for: delay)
         return try await signedInPlayer().openings.explorerSummary()
