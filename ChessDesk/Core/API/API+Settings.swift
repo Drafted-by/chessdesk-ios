@@ -9,7 +9,7 @@ nonisolated protocol SettingsAPI {
     func setPrimaryRating(source: String, format: String, token: String) async throws -> AccountRatings
 }
 
-extension LiveAPI: SettingsAPI {
+nonisolated extension LiveAPI: SettingsAPI {
     func settings(token: String) async throws -> AccountSettings {
         try await send("GET", "settings", token: token)
     }
@@ -25,7 +25,7 @@ extension LiveAPI: SettingsAPI {
     }
 }
 
-extension FixtureAPI: SettingsAPI {
+nonisolated extension FixtureAPI: SettingsAPI {
     func settings(token: String) async throws -> AccountSettings {
         try await Task.sleep(for: delay)
         return try signedInPlayer().settings()

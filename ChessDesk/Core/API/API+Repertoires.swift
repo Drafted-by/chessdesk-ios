@@ -45,7 +45,7 @@ nonisolated protocol RepertoiresAPI {
     func repertoireAdherence(id: String, token: String) async throws -> RepertoireAdherence
 }
 
-extension LiveAPI: RepertoiresAPI {
+nonisolated extension LiveAPI: RepertoiresAPI {
     func repertoires(token: String) async throws -> RepertoireList {
         try await send("GET", "repertoires", token: token)
     }
@@ -126,7 +126,7 @@ extension LiveAPI: RepertoiresAPI {
 
 /// On sample data the repertoires are the sample player's (`FixtureOpenings`,
 /// synthetic); a guest is answered `unauthorized`, as by the server.
-extension FixtureAPI: RepertoiresAPI {
+nonisolated extension FixtureAPI: RepertoiresAPI {
     private func player<Value: Sendable>(
         _ work: @Sendable (FixtureOpenings) async throws -> Value
     ) async throws -> Value {
